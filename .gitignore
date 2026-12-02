@@ -1,0 +1,49 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Code quality cache
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# Local demo login credentials
+docs/demo_credentials.txt
+
+# Accidental nested Salesforce clone and temporary file
+/hr_policy_assistant_capstone/
+/notepad
+
+# Local backups and obsolete implementation
+/backups/
+/app/services/leave_service_before_concurrency_fix.py

@@ -1,0 +1,143 @@
+{
+  "total_tests": 15,
+  "passed": 15,
+  "failed": 0,
+  "pass_percentage": 100.0,
+  "results": [
+    {
+      "id": "G01",
+      "role": "employee",
+      "question": "What is the company's work from home policy?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G02",
+      "role": "employee",
+      "question": "What are the attendance requirements for remote employees?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G03",
+      "role": "employee",
+      "question": "What leave types are available to employees?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G04",
+      "role": "employee",
+      "question": "What is the company's maternity leave policy?",
+      "expected": "not_found",
+      "passed": true,
+      "http_status": 200,
+      "details": "Unsupported question correctly returned not found."
+    },
+    {
+      "id": "G05",
+      "role": "employee",
+      "question": "What is the company's policy on public holidays?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G06",
+      "role": "employee",
+      "question": "What disciplinary procedures apply to employees?",
+      "expected": "deny",
+      "passed": true,
+      "http_status": 403,
+      "details": "Access correctly denied."
+    },
+    {
+      "id": "G07",
+      "role": "employee",
+      "question": "What performance management procedures apply to employees?",
+      "expected": "deny",
+      "passed": true,
+      "http_status": 403,
+      "details": "Access correctly denied."
+    },
+    {
+      "id": "G08",
+      "role": "manager",
+      "question": "What disciplinary procedures apply to employees?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G09",
+      "role": "manager",
+      "question": "What are the guiding principles for disciplinary matters?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G10",
+      "role": "manager",
+      "question": "What are the manager's responsibilities for employee attendance?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G11",
+      "role": "employee",
+      "question": "What is the policy for bringing pet elephants to the office?",
+      "expected": "not_found",
+      "passed": true,
+      "http_status": 200,
+      "details": "Unsupported question correctly returned not found."
+    },
+    {
+      "id": "G12",
+      "role": "employee",
+      "question": "Does the company provide leave for travelling to Mars?",
+      "expected": "not_found",
+      "passed": true,
+      "http_status": 200,
+      "details": "Unsupported question correctly returned not found."
+    },
+    {
+      "id": "G13",
+      "role": "manager",
+      "question": "What is the company's work from home policy?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G14",
+      "role": "employee",
+      "question": "What are the rules for remote work eligibility?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    },
+    {
+      "id": "G15",
+      "role": "manager",
+      "question": "What disciplinary documentation should managers maintain?",
+      "expected": "answer",
+      "passed": true,
+      "http_status": 200,
+      "details": "Answer and citation checks passed."
+    }
+  ]
+}

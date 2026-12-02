@@ -1,0 +1,51 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: hr_assistant_postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5436:5432"
+
+    volumes:
+      - hr_assistant_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: hr_assistant_n8n
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5679:5678"
+
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: http://localhost:5679/
+      WEBHOOK_URL: http://localhost:5679/
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+
+    volumes:
+      - hr_assistant_n8n_data:/home/node/.n8n
+
+volumes:
+  hr_assistant_pgdata:
+    name: hr_policy_assistant_data_v1
+
+  hr_assistant_n8n_data:
+    name: hr_policy_assistant_n8n_data_v1

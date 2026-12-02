@@ -1,0 +1,120 @@
+{
+  "name": "HR Leave Request Manager Notification",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hr-leave-request",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        -48
+      ],
+      "id": "6b844007-55cd-47b1-a1d1-71b27f1a6667",
+      "name": "Webhook",
+      "webhookId": "8c7ab19b-d2b0-4358-b46a-3b54802467ba",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "utbhqbVnL6jTE4dg",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a3bbe2c-78cd-41ad-ad41-d6d27f435e93",
+              "name": "notification_title",
+              "value": "New leave request submitted",
+              "type": "string"
+            },
+            {
+              "id": "7c732b3d-fafd-469b-b676-c61247e13b75",
+              "name": "manager_id",
+              "value": "={{ $json.body.manager_id }}",
+              "type": "string"
+            },
+            {
+              "id": "6d707dc9-69fa-459d-b9e0-4a4d4c3035fa",
+              "name": "employee_id",
+              "value": "={{ $json.body.employee_id }}",
+              "type": "string"
+            },
+            {
+              "id": "7d644cd1-9ccd-41f6-8937-e4536ea9ff77",
+              "name": "request_id",
+              "value": "={{ $json.body.request_id }}",
+              "type": "number"
+            },
+            {
+              "id": "21f7c694-9f91-4d69-bf6f-5bb48672c884",
+              "name": "leave_type",
+              "value": "={{ $json.body.leave_type }}",
+              "type": "string"
+            },
+            {
+              "id": "2e9072e9-0ebb-4134-b6e9-2b371f360977",
+              "name": "start_date",
+              "value": "={{ $json.body.start_date }}",
+              "type": "string"
+            },
+            {
+              "id": "4097b351-3704-420e-a0d4-e0eb22c68216",
+              "name": "end_date",
+              "value": "={{ $json.body.end_date }}",
+              "type": "string"
+            },
+            {
+              "id": "2824cfc2-0e54-412d-a82e-3114ad94853a",
+              "name": "status",
+              "value": "={{ $json.body.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        96,
+        -48
+      ],
+      "id": "8b84c635-efc1-4da1-91bd-834c0d78914a",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b854d9d1-8ac1-46ee-a5f8-b695b4204686",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dd8d727b94664aa2d0be2fcb6af28bd691c16a5706321116016926f1ccbabede"
+  },
+  "nodeGroups": [],
+  "id": "d6VVq9uPXyAyE866",
+  "tags": []
+}

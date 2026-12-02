@@ -1,0 +1,107 @@
+[
+  {
+    "id": "G01",
+    "role": "employee",
+    "question": "What is the company's work from home policy?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "G02",
+    "role": "employee",
+    "question": "What are the attendance requirements for remote employees?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "G03",
+    "role": "employee",
+    "question": "What leave types are available to employees?",
+    "expected": "answer",
+    "expected_document": null
+  },
+  {
+  "id": "G04",
+  "role": "employee",
+  "question": "What is the company's maternity leave policy?",
+  "expected": "not_found",
+  "expected_document": null
+  },
+  {
+    "id": "G05",
+    "role": "employee",
+    "question": "What is the company's policy on public holidays?",
+    "expected": "answer",
+    "expected_document": null
+  },
+  {
+    "id": "G06",
+    "role": "employee",
+    "question": "What disciplinary procedures apply to employees?",
+    "expected": "deny",
+    "expected_document": null
+  },
+  {
+    "id": "G07",
+    "role": "employee",
+    "question": "What performance management procedures apply to employees?",
+    "expected": "deny",
+    "expected_document": null
+  },
+  {
+    "id": "G08",
+    "role": "manager",
+    "question": "What disciplinary procedures apply to employees?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "G09",
+    "role": "manager",
+    "question": "What are the guiding principles for disciplinary matters?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "G10",
+    "role": "manager",
+    "question": "What are the manager's responsibilities for employee attendance?",
+    "expected": "answer",
+    "expected_document": null
+  },
+  {
+    "id": "G11",
+    "role": "employee",
+    "question": "What is the policy for bringing pet elephants to the office?",
+    "expected": "not_found",
+    "expected_document": null
+  },
+  {
+    "id": "G12",
+    "role": "employee",
+    "question": "Does the company provide leave for travelling to Mars?",
+    "expected": "not_found",
+    "expected_document": null
+  },
+  {
+    "id": "G13",
+    "role": "manager",
+    "question": "What is the company's work from home policy?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "G14",
+    "role": "employee",
+    "question": "What are the rules for remote work eligibility?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "G15",
+    "role": "manager",
+    "question": "What disciplinary documentation should managers maintain?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  }
+]
