@@ -94,8 +94,8 @@ Docker Desktop must be running before starting the database and n8n containers.
 
 ```cmd
 
-git clone https://github.com/Davuljigari-Karishma/salesforce.git hr_policy_assistant_capstone
-cd hr_policy_assistant_capstone
+git clone https://github.com/karishmadavuljigari/hr-policy-and-leave-assistant.git
+cd hr-policy-and-leave-assistant
 
 ```
 
