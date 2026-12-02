@@ -99,7 +99,6 @@ cd hr-policy-and-leave-assistant
 
 ```
 
-Replace the repository placeholder with the actual GitHub repository URL.
 
 ## 6. Create and activate a virtual environment
 
