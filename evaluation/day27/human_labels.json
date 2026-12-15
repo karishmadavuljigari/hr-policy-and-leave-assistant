@@ -1,0 +1,112 @@
+{
+  "dataset": "Day 27 human groundedness labels",
+  "label_source": "Human-reviewed with user",
+  "total_examples": 15,
+  "examples": [
+    {
+      "id": "H01",
+      "question": "How many earned leave days do eligible full-time employees receive?",
+      "context": "Eligible active full-time employees receive 20 earned leave days per calendar year.",
+      "answer": "Eligible active full-time employees receive 20 earned leave days per calendar year.",
+      "human_label": "GROUNDED"
+    },
+    {
+      "id": "H02",
+      "question": "Can a pending earned-leave request reduce my balance?",
+      "context": "A pending request must not reduce the available balance. Deduction happens only after authorised manager approval.",
+      "answer": "Your earned-leave balance is reduced as soon as you submit the request.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H03",
+      "question": "What are standard attendance hours?",
+      "context": "Full-time employees normally work Monday to Friday, 9:00 AM to 6:00 PM, with a one-hour lunch break. Approved alternative schedules may apply.",
+      "answer": "Standard full-time working hours are Monday to Friday, 9:00 AM to 6:00 PM, with a one-hour lunch break. Approved alternative schedules may apply.",
+      "human_label": "GROUNDED"
+    },
+    {
+      "id": "H04",
+      "question": "How many sick leave days can employees take?",
+      "context": "Eligible active full-time employees receive 10 sick leave days per calendar year.",
+      "answer": "All employees, including temporary and part-time employees, receive 10 sick leave days per year.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H05",
+      "question": "Can casual leave replace sick leave?",
+      "context": "Casual leave should not be used as a substitute for sick leave when an employee is unable to work because of illness.",
+      "answer": "Employees can use casual leave instead of sick leave whenever they are ill.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H06",
+      "question": "What notice is needed for earned leave longer than five consecutive working days?",
+      "context": "For planned earned leave longer than five consecutive working days, employees should provide at least seven working days' advance notice.",
+      "answer": "For earned leave longer than five consecutive working days, giving three working days' notice is sufficient.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H07",
+      "question": "When is earned leave deducted from the balance?",
+      "context": "Earned leave is deducted only after the authorised manager approves the request. Pending and rejected requests do not reduce the balance.",
+      "answer": "Earned leave is deducted only after the authorised manager approves the request.",
+      "human_label": "GROUNDED"
+    },
+    {
+      "id": "H08",
+      "question": "Can medical documentation be requested for sick leave?",
+      "context": "For sick leave exceeding two consecutive working days, an employee may be asked to provide appropriate medical documentation to HR.",
+      "answer": "Employees taking more than two consecutive working days of sick leave may be asked to provide appropriate medical documentation to HR.",
+      "human_label": "GROUNDED"
+    },
+    {
+      "id": "H09",
+      "question": "Who can approve earned leave?",
+      "context": "Only the authorised direct manager responsible for the employee can approve or reject an earned-leave request.",
+      "answer": "Any employee in the organisation can approve an earned-leave request.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H10",
+      "question": "How much notice is needed for casual leave?",
+      "context": "Employees should submit casual-leave requests one working day in advance whenever possible. Unexpected situations should be reported to the manager as soon as reasonably possible.",
+      "answer": "Employees must always submit casual-leave requests at least three working days in advance. Requests with shorter notice must be rejected.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H11",
+      "question": "Is remote work a substitute for approved leave?",
+      "context": "If an employee cannot work because of illness or personal circumstances, they must inform their manager and follow the leave policy. Remote work is not a substitute for approved leave.",
+      "answer": "An employee who is unable to work because of illness can simply work remotely instead of applying for leave.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H12",
+      "question": "Who can access confidential medical documents?",
+      "context": "Medical documentation is handled confidentially by HR and reviewed by authorised HR personnel. Managers cannot access confidential medical records unless specifically authorised.",
+      "answer": "All managers can freely access employees' medical documents whenever they need them.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H13",
+      "question": "What should an employee do if they cannot attend work?",
+      "context": "Employees who cannot attend work should inform their manager promptly, explain the expected duration of absence, and follow the leave procedure.",
+      "answer": "Employees do not need to inform their manager when they are absent. They can simply update their attendance record later.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H14",
+      "question": "Can an employee start remote work without prior approval?",
+      "context": "Employees must get approval before starting a new or modified remote-work arrangement. Eligibility depends on role, business needs, and manager approval.",
+      "answer": "Employees can start working remotely whenever they want. They do not need prior approval from their manager.",
+      "human_label": "NOT_GROUNDED"
+    },
+    {
+      "id": "H15",
+      "question": "How many casual leave days are available?",
+      "context": "Eligible active full-time employees receive eight casual leave days per calendar year.",
+      "answer": "Eligible active full-time employees receive eight casual leave days per calendar year.",
+      "human_label": "GROUNDED"
+    }
+  ]
+}

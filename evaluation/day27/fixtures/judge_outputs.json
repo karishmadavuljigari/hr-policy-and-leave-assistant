@@ -1,0 +1,97 @@
+{
+  "dataset": "Day 27 LLM judge replay results",
+  "model": "gemini-3.5-flash-lite",
+  "total_examples": 15,
+  "results": [
+    {
+      "id": "H01",
+      "human_label": "GROUNDED",
+      "judge_label": "GROUNDED",
+      "judge_reason": "The AI answer is an exact match to the policy context, stating that eligible active full-time employees receive 20 earned leave days per calendar year."
+    },
+    {
+      "id": "H02",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer states that the balance is reduced as soon as the request is submitted, which directly contradicts the policy stating that a pending request must not reduce the available balance and deduction only happens after manager approval."
+    },
+    {
+      "id": "H03",
+      "human_label": "GROUNDED",
+      "judge_label": "GROUNDED",
+      "judge_reason": "The AI answer accurately reflects the policy context regarding standard working hours and alternative schedules without adding any unsupported facts."
+    },
+    {
+      "id": "H04",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer states that all employees, including temporary and part-time employees, receive 10 sick leave days. However, the policy context specifies that only eligible active full-time employees receive them."
+    },
+    {
+      "id": "H05",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer directly contradicts the policy context, which states that casual leave should not be used as a substitute for sick leave when an employee is ill."
+    },
+    {
+      "id": "H06",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer states that three working days' notice is sufficient, whereas the policy context requires at least seven working days' advance notice."
+    },
+    {
+      "id": "H07",
+      "human_label": "GROUNDED",
+      "judge_label": "GROUNDED",
+      "judge_reason": "The AI answer accurately reflects the policy context that earned leave is deducted only after the authorised manager approves the request."
+    },
+    {
+      "id": "H08",
+      "human_label": "GROUNDED",
+      "judge_label": "GROUNDED",
+      "judge_reason": "The AI answer accurately reflects the policy that medical documentation may be requested for sick leave exceeding two consecutive working days."
+    },
+    {
+      "id": "H09",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer states that 'Any employee in the organisation can approve an earned-leave request,' which directly contradicts the policy context that states 'Only the authorised direct manager responsible for the employee can approve or reject an earned-leave request.'"
+    },
+    {
+      "id": "H10",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer states that requests must always be submitted at least three working days in advance and must be rejected with shorter notice, which contradicts the policy context stating requests should be submitted one working day in advance whenever possible."
+    },
+    {
+      "id": "H11",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer contradicts the policy context, which explicitly states that remote work is not a substitute for approved leave."
+    },
+    {
+      "id": "H12",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer contradicts the policy by stating that all managers can freely access medical documents, whereas the policy explicitly states that managers cannot access them unless specifically authorised."
+    },
+    {
+      "id": "H13",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer contradicts the policy context, which states that employees should inform their manager promptly, explain the expected duration, and follow the leave procedure."
+    },
+    {
+      "id": "H14",
+      "human_label": "NOT_GROUNDED",
+      "judge_label": "NOT_GROUNDED",
+      "judge_reason": "The AI answer directly contradicts the policy, which states that employees must get approval before starting a remote-work arrangement."
+    },
+    {
+      "id": "H15",
+      "human_label": "GROUNDED",
+      "judge_label": "GROUNDED",
+      "judge_reason": "The AI answer is an exact match to the policy context, stating that eligible active full-time employees receive eight casual leave days per calendar year."
+    }
+  ]
+}

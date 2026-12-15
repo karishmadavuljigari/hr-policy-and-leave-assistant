@@ -123,6 +123,20 @@ def is_policy_question(message: str) -> bool:
 
     return any(phrase in normalized for phrase in policy_phrases)
 
+def is_supported_leave_request(message: str) -> bool:
+    """Identify requests related to supported leave actions."""
+
+    normalized = " ".join(message.lower().replace("-", " ").split())
+
+    leave_phrases = (
+        "leave",
+        "time off",
+        "vacation",
+        "absence",
+    )
+
+    return any(phrase in normalized for phrase in leave_phrases)
+
 
 def answer_agent_policy_question(
     question: str,
@@ -177,6 +191,16 @@ def execute_agent(message: str, current_user: dict) -> dict:
             question=message,
             current_user=current_user,
         )
+
+    if not is_supported_leave_request(message):
+        return {
+            "message": (
+                "I can only help with HR policies, "
+                "leave balances, and leave requests."
+            ),
+            "citations": [],
+            "found": None,
+        }
 
     employee_id = current_user["employee_id"]
     client = get_gemini_client()
