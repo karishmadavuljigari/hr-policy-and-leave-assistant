@@ -74,7 +74,8 @@ def search_policy_chunks(
                     pc.section,
                     pc.content,
                     pc.access_level,
-                    pc.embedding <=> qv.embedding AS cosine_distance
+                    pc.embedding <=> qv.embedding AS cosine_distance,
+                    pc.chunk_id
                 FROM policy_chunks AS pc
                 JOIN policy_documents AS pd
                     ON pc.document_id = pd.document_id
@@ -113,6 +114,7 @@ def search_policy_chunks(
                         "content": row[3],
                         "access_level": row[4],
                         "cosine_distance": float(row[5]),
+                        "chunk_id": row[6],
                     }
                 )
 

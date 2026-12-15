@@ -27,6 +27,7 @@ def test_employee_can_retrieve_employee_policies(mock_embed, mock_register):
                 "Employees receive 20 earned leave days.",
                 "employee",
                 0.2,
+                180
             )
         ]
 

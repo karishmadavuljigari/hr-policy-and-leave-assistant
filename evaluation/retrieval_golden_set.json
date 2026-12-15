@@ -1,0 +1,285 @@
+
+[
+  {
+    "id": "G01",
+    "role": "employee",
+    "question": "What is the company's work from home policy?",
+    "expected_document": "POL-007",
+    "expected_chunk_id": 264
+  },
+  {
+    "id": "G02",
+    "role": "employee",
+    "question": "What are the attendance requirements for remote employees?",
+    "expected_document": "POL-006",
+    "expected_chunk_id": 256
+  },
+  {
+    "id": "G03",
+    "role": "employee",
+    "question": "What leave types are available to employees?",
+    "expected_document": "POL-004",
+    "expected_chunk_id": 221
+  },
+  {
+    "id": "G05",
+    "role": "employee",
+    "question": "How are public holidays excluded when calculating employee leave days?",
+    "expected_document": "POL-008",
+    "expected_chunk_id": 280
+  },
+  {
+    "id": "G08",
+    "role": "manager",
+    "question": "What disciplinary procedures apply to employees?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 337
+  },
+  {
+    "id": "G09",
+    "role": "manager",
+    "question": "What are the guiding principles for disciplinary matters?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 337
+  },
+  {
+    "id": "G10",
+    "role": "manager",
+    "question": "What are the manager's responsibilities for employee attendance?",
+    "expected_document": "POL-006",
+    "expected_chunk_id": 257
+  },
+  {
+    "id": "G13",
+    "role": "manager",
+    "question": "What is the company's work from home policy?",
+    "expected_document": "POL-007",
+    "expected_chunk_id": 264
+  },
+  {
+    "id": "G14",
+    "role": "employee",
+    "question": "What are the rules for remote work eligibility?",
+    "expected_document": "POL-007",
+    "expected_chunk_id": 264
+  },
+  {
+    "id": "G15",
+    "role": "manager",
+    "question": "What disciplinary documentation should managers maintain?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 342
+  },
+  {
+    "id": "G16",
+    "role": "employee",
+    "question": "How many earned leave days are provided each year?",
+    "expected_document": "POL-001",
+    "expected_chunk_id": 180
+  },
+  {
+    "id": "G17",
+    "role": "employee",
+    "question": "How much advance notice is needed for earned leave?",
+    "expected_document": "POL-001",
+    "expected_chunk_id": 181
+  },
+  {
+    "id": "G18",
+    "role": "employee",
+    "question": "Who is eligible for earned leave?",
+    "expected_document": "POL-001",
+    "expected_chunk_id": 179
+  },
+  {
+    "id": "G19",
+    "role": "employee",
+    "question": "How many sick leave days are available annually?",
+    "expected_document": "POL-002",
+    "expected_chunk_id": 194
+  },
+  {
+    "id": "G20",
+    "role": "employee",
+    "question": "When can HR request medical documentation for sick leave?",
+    "expected_document": "POL-002",
+    "expected_chunk_id": 197
+  },
+  {
+    "id": "G21",
+    "role": "employee",
+    "question": "How many casual leave days are provided each year?",
+    "expected_document": "POL-003",
+    "expected_chunk_id": 208
+  },
+  {
+    "id": "G22",
+    "role": "employee",
+    "question": "How much notice should employees give for casual leave?",
+    "expected_document": "POL-003",
+    "expected_chunk_id": 210
+  },
+  {
+    "id": "G23",
+    "role": "employee",
+    "question": "What information is required when submitting a leave request?",
+    "expected_document": "POL-004",
+    "expected_chunk_id": 223
+  },
+  {
+    "id": "G24",
+    "role": "employee",
+    "question": "When is an employee's leave balance deducted?",
+    "expected_document": "POL-004",
+    "expected_chunk_id": 228
+  },
+  {
+    "id": "G25",
+    "role": "employee",
+    "question": "How can an employee cancel a pending leave request?",
+    "expected_document": "POL-005",
+    "expected_chunk_id": 238
+  }
+,
+  {
+    "id": "G26",
+    "role": "employee",
+    "question": "When is leave balance restored after cancelling approved leave?",
+    "expected_document": "POL-005",
+    "expected_chunk_id": 240
+  },
+  {
+    "id": "G27",
+    "role": "employee",
+    "question": "What are the company's standard working hours?",
+    "expected_document": "POL-006",
+    "expected_chunk_id": 251
+  },
+  {
+    "id": "G28",
+    "role": "employee",
+    "question": "What should an employee do if they arrive late?",
+    "expected_document": "POL-006",
+    "expected_chunk_id": 253
+  },
+  {
+    "id": "G29",
+    "role": "employee",
+    "question": "What security requirements apply when working remotely?",
+    "expected_document": "POL-007",
+    "expected_chunk_id": 268
+  },
+  {
+    "id": "G30",
+    "role": "employee",
+    "question": "Who publishes the annual company holiday calendar?",
+    "expected_document": "POL-008",
+    "expected_chunk_id": 278
+  },
+  {
+    "id": "G31",
+    "role": "employee",
+    "question": "What is the deadline for submitting travel reimbursement claims?",
+    "expected_document": "POL-009",
+    "expected_chunk_id": 294
+  },
+  {
+    "id": "G32",
+    "role": "employee",
+    "question": "Which expenses are not reimbursable during business travel?",
+    "expected_document": "POL-009",
+    "expected_chunk_id": 292
+  },
+  {
+    "id": "G33",
+    "role": "manager",
+    "question": "Which employees can a manager review for leave requests?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 304
+  },
+  {
+    "id": "G34",
+    "role": "manager",
+    "question": "What must a manager provide when rejecting a leave request?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 311
+  },
+  {
+    "id": "G35",
+    "role": "manager",
+    "question": "Who should managers consult before starting a formal performance improvement plan?",
+    "expected_document": "POL-011",
+    "expected_chunk_id": 326
+  },
+  {
+    "id": "G36",
+    "role": "manager",
+    "question": "How should employee performance records be handled?",
+    "expected_document": "POL-011",
+    "expected_chunk_id": 328
+  },
+  {
+    "id": "G37",
+    "role": "manager",
+    "question": "When must HR be involved in disciplinary action?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 340
+  },
+  {
+    "id": "G38",
+    "role": "manager",
+    "question": "How should a manager handle a conflict of interest in a disciplinary matter?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 346
+  },
+  {
+    "id": "G39",
+    "role": "manager",
+    "question": "Can a manager make duplicate decisions on the same leave request?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 312
+  },
+  {
+    "id": "G40",
+    "role": "manager",
+    "question": "What restrictions apply to the AI assistant when handling disciplinary matters?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 347
+  },
+  {
+    "id": "G41",
+    "role": "employee",
+    "question": "How are working days calculated when deducting earned leave?",
+    "expected_document": "POL-001",
+    "expected_chunk_id": 184
+  },
+  {
+    "id": "G42",
+    "role": "employee",
+    "question": "When is sick leave allowed?",
+    "expected_document": "POL-002",
+    "expected_chunk_id": 195
+  },
+  {
+    "id": "G43",
+    "role": "employee",
+    "question": "What reasons are permitted for casual leave?",
+    "expected_document": "POL-003",
+    "expected_chunk_id": 209
+  },
+  {
+    "id": "G44",
+    "role": "manager",
+    "question": "What decision can a manager make after reviewing a leave request?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 309
+  },
+  {
+    "id": "G45",
+    "role": "employee",
+    "question": "What documentation is required for travel reimbursement?",
+    "expected_document": "POL-009",
+    "expected_chunk_id": 293
+  }
+]
+

@@ -1,0 +1,143 @@
+
+[
+  {
+    "id": "D01",
+    "role": "employee",
+    "question": "If I need to work from home, what rules must I follow?",
+    "expected_document": "POL-007",
+    "expected_chunk_id": 264
+  },
+  {
+    "id": "D02",
+    "role": "employee",
+    "question": "Are public holidays counted as days taken from my leave balance?",
+    "expected_document": "POL-008",
+    "expected_chunk_id": 280
+  },
+  {
+    "id": "D03",
+    "role": "employee",
+    "question": "How many days off can I take as casual leave in one year?",
+    "expected_document": "POL-003",
+    "expected_chunk_id": 208
+  },
+  {
+    "id": "D04",
+    "role": "employee",
+    "question": "What should I submit to get my travel expenses paid back?",
+    "expected_document": "POL-009",
+    "expected_chunk_id": 293
+  },
+  {
+    "id": "D05",
+    "role": "employee",
+    "question": "Can my earned leave be deducted for weekends and public holidays?",
+    "expected_document": "POL-001",
+    "expected_chunk_id": 184
+  },
+  {
+    "id": "D06",
+    "role": "employee",
+    "question": "What proof might I need to provide when I take sick leave?",
+    "expected_document": "POL-002",
+    "expected_chunk_id": 197
+  },
+  {
+    "id": "D07",
+    "role": "employee",
+    "question": "I submitted a leave request. What information should it contain?",
+    "expected_document": "POL-004",
+    "expected_chunk_id": 223
+  },
+  {
+    "id": "D08",
+    "role": "employee",
+    "question": "I cancelled leave that was already approved. Will those days be credited back?",
+    "expected_document": "POL-005",
+    "expected_chunk_id": 240
+  },
+  {
+    "id": "D09",
+    "role": "employee",
+    "question": "What happens if I arrive late to work?",
+    "expected_document": "POL-006",
+    "expected_chunk_id": 253
+  },
+  {
+    "id": "D10",
+    "role": "employee",
+    "question": "What security precautions do I need to take when working outside the office?",
+    "expected_document": "POL-007",
+    "expected_chunk_id": 268
+  },
+  {
+    "id": "D11",
+    "role": "manager",
+    "question": "Can I approve leave for someone who does not report to me?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 304
+  },
+  {
+    "id": "D12",
+    "role": "manager",
+    "question": "If I refuse an employee's leave request, what explanation must I give?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 311
+  },
+  {
+    "id": "D13",
+    "role": "manager",
+    "question": "Who needs to be consulted before putting an employee on a formal improvement plan?",
+    "expected_document": "POL-011",
+    "expected_chunk_id": 326
+  },
+  {
+    "id": "D14",
+    "role": "manager",
+    "question": "Who is responsible for keeping employee disciplinary records confidential?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 342
+  },
+  {
+    "id": "D15",
+    "role": "manager",
+    "question": "What should happen if a manager has a personal conflict in a disciplinary case?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 346
+  },
+  {
+    "id": "D16",
+    "role": "manager",
+    "question": "Can the AI assistant decide disciplinary action on its own?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 347
+  },
+  {
+    "id": "D17",
+    "role": "manager",
+    "question": "What should a manager do before taking disciplinary action?",
+    "expected_document": "POL-012",
+    "expected_chunk_id": 340
+  },
+  {
+    "id": "D18",
+    "role": "manager",
+    "question": "Which team members' leave applications am I allowed to see?",
+    "expected_document": "POL-010",
+    "expected_chunk_id": 304
+  },
+  {
+    "id": "D19",
+    "role": "employee",
+    "question": "When should I tell my manager that I need earned leave?",
+    "expected_document": "POL-001",
+    "expected_chunk_id": 181
+  },
+  {
+    "id": "D20",
+    "role": "employee",
+    "question": "What types of expenses will the company refuse to reimburse?",
+    "expected_document": "POL-009",
+    "expected_chunk_id": 292
+  }
+]

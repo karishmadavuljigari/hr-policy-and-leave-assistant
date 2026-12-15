@@ -1,0 +1,371 @@
+{
+  "metrics": {
+    "total_questions": 20,
+    "recall_at_1": 0.65,
+    "recall_at_3": 0.8,
+    "recall_at_5": 0.9,
+    "mrr_at_5": 0.7417
+  },
+  "results": [
+    {
+      "id": "D01",
+      "role": "employee",
+      "question": "If I need to work from home, what rules must I follow?",
+      "expected_document": "POL-007",
+      "expected_chunk_id": 264,
+      "retrieved_chunk_ids": [
+        268,
+        271,
+        262,
+        264,
+        263
+      ],
+      "expected_rank": 4,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "hit_at_5": true
+    },
+    {
+      "id": "D02",
+      "role": "employee",
+      "question": "Are public holidays counted as days taken from my leave balance?",
+      "expected_document": "POL-008",
+      "expected_chunk_id": 280,
+      "retrieved_chunk_ids": [
+        280,
+        184,
+        276,
+        213,
+        281
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D03",
+      "role": "employee",
+      "question": "How many days off can I take as casual leave in one year?",
+      "expected_document": "POL-003",
+      "expected_chunk_id": 208,
+      "retrieved_chunk_ids": [
+        208,
+        204,
+        205,
+        209,
+        206
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D04",
+      "role": "employee",
+      "question": "What should I submit to get my travel expenses paid back?",
+      "expected_document": "POL-009",
+      "expected_chunk_id": 293,
+      "retrieved_chunk_ids": [
+        293,
+        288,
+        298,
+        291,
+        294
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D05",
+      "role": "employee",
+      "question": "Can my earned leave be deducted for weekends and public holidays?",
+      "expected_document": "POL-001",
+      "expected_chunk_id": 184,
+      "retrieved_chunk_ids": [
+        280,
+        184,
+        213,
+        276,
+        176
+      ],
+      "expected_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D06",
+      "role": "employee",
+      "question": "What proof might I need to provide when I take sick leave?",
+      "expected_document": "POL-002",
+      "expected_chunk_id": 197,
+      "retrieved_chunk_ids": [
+        197,
+        195,
+        200,
+        196,
+        198
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D07",
+      "role": "employee",
+      "question": "I submitted a leave request. What information should it contain?",
+      "expected_document": "POL-004",
+      "expected_chunk_id": 223,
+      "retrieved_chunk_ids": [
+        223,
+        222,
+        186,
+        225,
+        211
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D08",
+      "role": "employee",
+      "question": "I cancelled leave that was already approved. Will those days be credited back?",
+      "expected_document": "POL-005",
+      "expected_chunk_id": 240,
+      "retrieved_chunk_ids": [
+        236,
+        185,
+        239,
+        240,
+        235
+      ],
+      "expected_rank": 4,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "hit_at_5": true
+    },
+    {
+      "id": "D09",
+      "role": "employee",
+      "question": "What happens if I arrive late to work?",
+      "expected_document": "POL-006",
+      "expected_chunk_id": 253,
+      "retrieved_chunk_ids": [
+        253,
+        248,
+        258,
+        249,
+        255
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D10",
+      "role": "employee",
+      "question": "What security precautions do I need to take when working outside the office?",
+      "expected_document": "POL-007",
+      "expected_chunk_id": 268,
+      "retrieved_chunk_ids": [
+        268,
+        263,
+        271,
+        262,
+        273
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D11",
+      "role": "manager",
+      "question": "Can I approve leave for someone who does not report to me?",
+      "expected_document": "POL-010",
+      "expected_chunk_id": 304,
+      "retrieved_chunk_ids": [
+        187,
+        310,
+        230,
+        301,
+        183
+      ],
+      "expected_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "hit_at_5": false
+    },
+    {
+      "id": "D12",
+      "role": "manager",
+      "question": "If I refuse an employee's leave request, what explanation must I give?",
+      "expected_document": "POL-010",
+      "expected_chunk_id": 311,
+      "retrieved_chunk_ids": [
+        314,
+        183,
+        311,
+        313,
+        215
+      ],
+      "expected_rank": 3,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D13",
+      "role": "manager",
+      "question": "Who needs to be consulted before putting an employee on a formal improvement plan?",
+      "expected_document": "POL-011",
+      "expected_chunk_id": 326,
+      "retrieved_chunk_ids": [
+        326,
+        329,
+        324,
+        319,
+        320
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D14",
+      "role": "manager",
+      "question": "Who is responsible for keeping employee disciplinary records confidential?",
+      "expected_document": "POL-012",
+      "expected_chunk_id": 342,
+      "retrieved_chunk_ids": [
+        342,
+        345,
+        343,
+        337,
+        328
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D15",
+      "role": "manager",
+      "question": "What should happen if a manager has a personal conflict in a disciplinary case?",
+      "expected_document": "POL-012",
+      "expected_chunk_id": 346,
+      "retrieved_chunk_ids": [
+        346,
+        337,
+        342,
+        341,
+        336
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D16",
+      "role": "manager",
+      "question": "Can the AI assistant decide disciplinary action on its own?",
+      "expected_document": "POL-012",
+      "expected_chunk_id": 347,
+      "retrieved_chunk_ids": [
+        347,
+        233,
+        343,
+        342,
+        340
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D17",
+      "role": "manager",
+      "question": "What should a manager do before taking disciplinary action?",
+      "expected_document": "POL-012",
+      "expected_chunk_id": 340,
+      "retrieved_chunk_ids": [
+        341,
+        340,
+        337,
+        334,
+        342
+      ],
+      "expected_rank": 2,
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D18",
+      "role": "manager",
+      "question": "Which team members' leave applications am I allowed to see?",
+      "expected_document": "POL-010",
+      "expected_chunk_id": 304,
+      "retrieved_chunk_ids": [
+        230,
+        229,
+        218,
+        237,
+        303
+      ],
+      "expected_rank": null,
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "hit_at_5": false
+    },
+    {
+      "id": "D19",
+      "role": "employee",
+      "question": "When should I tell my manager that I need earned leave?",
+      "expected_document": "POL-001",
+      "expected_chunk_id": 181,
+      "retrieved_chunk_ids": [
+        181,
+        182,
+        176,
+        186,
+        183
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    },
+    {
+      "id": "D20",
+      "role": "employee",
+      "question": "What types of expenses will the company refuse to reimburse?",
+      "expected_document": "POL-009",
+      "expected_chunk_id": 292,
+      "retrieved_chunk_ids": [
+        292,
+        291,
+        293,
+        288,
+        299
+      ],
+      "expected_rank": 1,
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "hit_at_5": true
+    }
+  ]
+}
