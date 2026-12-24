@@ -1,0 +1,18 @@
+# Jaeger: a free viewer for traces (Apache-2.0). It runs in ONE container and keeps traces
+# in memory, so they disappear when you stop it. That is perfect for a lab (day 33).
+# Official page: https://www.jaegertracing.io/docs/latest/getting-started/
+#
+# Replace the <PLACEHOLDER> first (starter_kit/PLACEHOLDERS.md):
+#   2.23.0  a released version (the official page shows its current tag in its docker command)
+#
+# Start: docker compose up -d      UI: http://127.0.0.1:16686      Stop: docker compose down
+services:
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:16686:16686"   # the web page
+      - "127.0.0.1:4317:4317"     # OTLP over gRPC (what many SDKs use by default)
+      - "127.0.0.1:4318:4318"     # OTLP over HTTP (what otel_demo.py uses)
+    mem_limit: 1g
+    security_opt: ["no-new-privileges:true"]

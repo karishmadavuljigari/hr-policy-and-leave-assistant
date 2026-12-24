@@ -3,6 +3,7 @@ import os
 
 import psycopg
 from dotenv import load_dotenv
+from opentelemetry import trace
 from pgvector.psycopg import register_vector
 
 from app.services.embedding_service import embed_query
@@ -14,6 +15,8 @@ load_dotenv()
 ALLOWED_ROLES = {"employee", "manager", "hr_admin"}
 
 MAX_RESULTS = 20
+
+tracer = trace.get_tracer("hr_policy_assistant.retrieval")
 
 
 def search_policy_chunks(
@@ -46,79 +49,103 @@ def search_policy_chunks(
         )
 
     # Step 4: Convert the employee's question into a vector.
-    query_embedding = embed_query(question)
+    with tracer.start_as_current_span(
+        "generate_query_embedding"
+    ) as span:
+        span.set_attribute("gen_ai.operation.name", "embeddings")
+        span.set_attribute("gen_ai.provider.name", "google")
+        span.set_attribute(
+            "gen_ai.request.model",
+            os.getenv(
+                "GEMINI_EMBEDDING_MODEL",
+                "gemini-embedding-001",
+            ),
+        )
 
-    # Step 5: Connect to PostgreSQL.
-    connection = psycopg.connect(
-        host=os.getenv("POSTGRES_HOST", "localhost"),
-        port=os.getenv("POSTGRES_PORT", "5436"),
-        dbname=os.getenv("POSTGRES_DB"),
-        user=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        connect_timeout=5,
-    )
+        query_embedding = embed_query(question)
 
-    try:
-        # Allow Python to send vectors to PostgreSQL's pgvector column.
-        register_vector(connection)
+    # Step 5: Search PostgreSQL for authorised policy chunks.
+    with tracer.start_as_current_span(
+        "postgres_policy_search"
+    ) as span:
+        span.set_attribute("db.system.name", "postgresql")
+        span.set_attribute("db.operation.name", "SELECT")
 
-        with connection.cursor() as cursor:
-            cursor.execute(
-                """
-                WITH query_vector AS (
-                    SELECT %s::vector AS embedding
-                )
-                SELECT
-                    pd.document_id,
-                    pd.title,
-                    pc.section,
-                    pc.content,
-                    pc.access_level,
-                    pc.embedding <=> qv.embedding AS cosine_distance,
-                    pc.chunk_id
-                FROM policy_chunks AS pc
-                JOIN policy_documents AS pd
-                    ON pc.document_id = pd.document_id
-                CROSS JOIN query_vector AS qv
-                WHERE
-                    pd.status = 'active'
-                    AND pd.effective_date <= CURRENT_DATE
-                    AND (
-                        pc.access_level = 'employee'
-                        OR (
-                            %s IN ('manager', 'hr_admin')
-                            AND pc.access_level = 'manager'
-                        )
+        connection = psycopg.connect(
+            host=os.getenv("POSTGRES_HOST", "localhost"),
+            port=os.getenv("POSTGRES_PORT", "5436"),
+            dbname=os.getenv("POSTGRES_DB"),
+            user=os.getenv("POSTGRES_USER"),
+            password=os.getenv("POSTGRES_PASSWORD"),
+            connect_timeout=5,
+        )
+
+        try:
+            # Allow Python to send vectors to PostgreSQL's pgvector column.
+            register_vector(connection)
+
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    WITH query_vector AS (
+                        SELECT %s::vector AS embedding
                     )
-                ORDER BY pc.embedding <=> qv.embedding ASC
-                LIMIT %s;
-                """,
-                (
-                    query_embedding,
-                    user_role,
-                    limit,
-                ),
-            )
-
-            rows = cursor.fetchall()
-
-            # Convert database rows into easy-to-use dictionaries.
-            results = []
-
-            for row in rows:
-                results.append(
-                    {
-                        "document_id": row[0],
-                        "title": row[1],
-                        "section": row[2],
-                        "content": row[3],
-                        "access_level": row[4],
-                        "cosine_distance": float(row[5]),
-                        "chunk_id": row[6],
-                    }
+                    SELECT
+                        pd.document_id,
+                        pd.title,
+                        pc.section,
+                        pc.content,
+                        pc.access_level,
+                        pc.embedding <=> qv.embedding AS cosine_distance,
+                        pc.chunk_id
+                    FROM policy_chunks AS pc
+                    JOIN policy_documents AS pd
+                        ON pc.document_id = pd.document_id
+                    CROSS JOIN query_vector AS qv
+                    WHERE
+                        pd.status = 'active'
+                        AND pd.effective_date <= CURRENT_DATE
+                        AND (
+                            pc.access_level = 'employee'
+                            OR (
+                                %s IN ('manager', 'hr_admin')
+                                AND pc.access_level = 'manager'
+                            )
+                        )
+                    ORDER BY pc.embedding <=> qv.embedding ASC
+                    LIMIT %s;
+                    """,
+                    (
+                        query_embedding,
+                        user_role,
+                        limit,
+                    ),
                 )
 
-            return results
+                rows = cursor.fetchall()
 
-    finally:
-        connection.close()
+                # Convert database rows into easy-to-use dictionaries.
+                results = []
+
+                for row in rows:
+                    results.append(
+                        {
+                            "document_id": row[0],
+                            "title": row[1],
+                            "section": row[2],
+                            "content": row[3],
+                            "access_level": row[4],
+                            "cosine_distance": float(row[5]),
+                            "chunk_id": row[6],
+                        }
+                    )
+
+                span.set_attribute(
+                    "app.retrieval.result_count",
+                    len(results),
+                )
+
+                return results
+
+        finally:
+            connection.close()

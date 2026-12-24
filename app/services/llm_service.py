@@ -1,8 +1,10 @@
+
 import json
 import os
 
 from dotenv import load_dotenv
 from google.genai import types
+from opentelemetry import trace
 from pydantic import ValidationError
 
 from app.models.answer import PolicyAnswer
@@ -14,6 +16,9 @@ load_dotenv()
 
 MAX_OUTPUT_TOKENS = 1024
 MAX_REPAIR_ATTEMPTS = 1
+
+tracer = trace.get_tracer("hr_policy_assistant.llm")
+
 
 def get_generation_model() -> str:
     """Return the configured Gemini model for answer generation."""
@@ -106,18 +111,29 @@ def generate_structured_response(prompt: str) -> PolicyAnswer:
 
     client = get_gemini_client()
     current_prompt = prompt
+    model = get_generation_model()
 
     for attempt in range(MAX_REPAIR_ATTEMPTS + 1):
-        response = client.models.generate_content(
-            model=get_generation_model(),
-            contents=current_prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=PolicyAnswer,
-                max_output_tokens=MAX_OUTPUT_TOKENS,
-                temperature=0.1,
-            ),
-        )
+
+        # Trace each Gemini generation attempt separately.
+        with tracer.start_as_current_span(
+            f"chat {model}"
+        ) as span:
+            span.set_attribute("gen_ai.operation.name", "chat")
+            span.set_attribute("gen_ai.provider.name", "google")
+            span.set_attribute("gen_ai.request.model", model)
+            span.set_attribute("app.llm.attempt", attempt + 1)
+
+            response = client.models.generate_content(
+                model=model,
+                contents=current_prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=PolicyAnswer,
+                    max_output_tokens=MAX_OUTPUT_TOKENS,
+                    temperature=0.1,
+                ),
+            )
 
         if not response.text:
             raise RuntimeError("Gemini returned an empty response.")
@@ -151,8 +167,6 @@ Original prompt:
 """
 
     raise RuntimeError("Gemini response generation failed.")
-
-
 
 
 def validate_answer_citations(
