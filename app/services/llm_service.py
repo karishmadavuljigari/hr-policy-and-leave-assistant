@@ -8,7 +8,7 @@ from opentelemetry import trace
 from pydantic import ValidationError
 
 from app.models.answer import PolicyAnswer
-from app.services.embedding_service import get_gemini_client
+from app.services.llm_gateway import generate_with_budget
 
 # Load configuration from the project's .env file.
 load_dotenv()
@@ -93,23 +93,24 @@ REQUIRED JSON STRUCTURE:
   ]
 }}
 
-EMPLOYEE QUESTION:
-
-{question}
-
 POLICY REFERENCE DATA:
 
 {source_data}
+
+EMPLOYEE QUESTION:
+
+{question}
 """
 
-
-def generate_structured_response(prompt: str) -> PolicyAnswer:
+def generate_structured_response(
+    prompt: str,
+    employee_id: str,
+) -> PolicyAnswer:
     """Ask Gemini for a structured answer, with one repair attempt."""
 
     if not prompt or not prompt.strip():
         raise ValueError("Prompt cannot be empty.")
 
-    client = get_gemini_client()
     current_prompt = prompt
     model = get_generation_model()
 
@@ -124,16 +125,17 @@ def generate_structured_response(prompt: str) -> PolicyAnswer:
             span.set_attribute("gen_ai.request.model", model)
             span.set_attribute("app.llm.attempt", attempt + 1)
 
-            response = client.models.generate_content(
-                model=model,
-                contents=current_prompt,
+            response = generate_with_budget(
+                employee_id=employee_id,
+                model_name=model,
+                prompt=current_prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=PolicyAnswer,
                     max_output_tokens=MAX_OUTPUT_TOKENS,
                     temperature=0.1,
                 ),
-            )
+             )
 
         if not response.text:
             raise RuntimeError("Gemini returned an empty response.")
@@ -201,6 +203,7 @@ def validate_answer_citations(
 def answer_policy_question(
     question: str,
     policy_chunks: list[dict],
+    employee_id: str,
 ) -> PolicyAnswer:
     """Generate a grounded answer from authorised policy chunks."""
 
@@ -219,7 +222,10 @@ def answer_policy_question(
     prompt = build_generation_prompt(question, policy_chunks)
 
     # Ask Gemini to generate a structured answer.
-    answer = generate_structured_response(prompt)
+    answer = generate_structured_response(
+        prompt=prompt,
+        employee_id=employee_id,
+    )
 
     # Verify that every citation belongs to a retrieved source.
     answer = validate_answer_citations(answer, policy_chunks)

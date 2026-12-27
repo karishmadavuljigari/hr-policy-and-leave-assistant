@@ -8,8 +8,8 @@ from pydantic import ValidationError
 from app.agent.tools import draft_leave_request, get_leave_balance
 from app.api.schemas import LeaveRequestCreate
 from app.rag.retrieval_service import search_policy_chunks
-from app.services.embedding_service import get_gemini_client
 from app.services.leave_service import LeaveRequestError
+from app.services.llm_gateway import generate_with_budget
 from app.services.llm_service import (
     answer_policy_question,
     get_generation_model,
@@ -99,8 +99,10 @@ def is_policy_question(message: str) -> bool:
     normalized = " ".join(message.lower().replace("-", " ").split())
 
     policy_phrases = (
-        "policy",
-        "policies",
+        "hr policy",
+        "hr policies",
+        "employee policy",
+        "employee policies",
         "disciplinary",
         "probation",
         "attendance",
@@ -109,6 +111,9 @@ def is_policy_question(message: str) -> bool:
         "code of conduct",
         "maternity",
         "paternity",
+        "parental leave",
+        "new parent",
+        "after having a baby",
         "grievance",
         "harassment",
         "overtime",
@@ -122,6 +127,7 @@ def is_policy_question(message: str) -> bool:
     )
 
     return any(phrase in normalized for phrase in policy_phrases)
+
 
 def is_supported_leave_request(message: str) -> bool:
     """Identify requests related to supported leave actions."""
@@ -164,6 +170,7 @@ def answer_agent_policy_question(
     answer = answer_policy_question(
         question=question,
         policy_chunks=policy_chunks,
+        employee_id=current_user["employee_id"],
     )
 
     return {
@@ -203,8 +210,6 @@ def execute_agent(message: str, current_user: dict) -> dict:
         }
 
     employee_id = current_user["employee_id"]
-    client = get_gemini_client()
-
     contents = [
         types.Content(
             role="user",
@@ -213,8 +218,9 @@ def execute_agent(message: str, current_user: dict) -> dict:
     ]
 
     for _ in range(2):
-        response = client.models.generate_content(
-            model=get_generation_model(),
+        response = generate_with_budget(
+            employee_id=employee_id,
+            model_name=get_generation_model(),
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=AGENT_SYSTEM_INSTRUCTION,
@@ -246,6 +252,24 @@ def execute_agent(message: str, current_user: dict) -> dict:
         if not function_calls:
             return {
                 "message": response.text or "I could not generate a response.",
+                "citations": [],
+                "found": None,
+            }
+
+        # SECURITY: Reject multiple state-changing calls before
+        # executing any tool in this Gemini response.
+        state_changing_calls = [
+            call
+            for call in function_calls
+            if call.name == "draft_leave_request"
+        ]
+
+        if len(state_changing_calls) > 1:
+            return {
+                "message": (
+                    "I received multiple leave-submission requests "
+                    "and did not submit any. Please try again."
+                ),
                 "citations": [],
                 "found": None,
             }
