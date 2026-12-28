@@ -50,13 +50,8 @@ def test_agent_calls_leave_balance_in_expected_sequence(monkeypatch):
 
     monkeypatch.setattr(
         agent_service,
-        "get_gemini_client",
-        lambda: fake_client,
-    )
-    monkeypatch.setattr(
-        agent_service,
-        "get_generation_model",
-        lambda: "test-model",
+        "generate_with_budget",
+        lambda **kwargs: fake_client.models.generate_content(**kwargs),
     )
     monkeypatch.setattr(
         agent_service,
@@ -78,6 +73,7 @@ def test_agent_calls_leave_balance_in_expected_sequence(monkeypatch):
         "gemini",
     ]
     assert result["message"] == "Your earned leave balance is 16 days."
+
 
 def test_agent_stops_after_two_iterations(monkeypatch):
     events = []
@@ -118,8 +114,8 @@ def test_agent_stops_after_two_iterations(monkeypatch):
 
     monkeypatch.setattr(
         agent_service,
-        "get_gemini_client",
-        lambda: fake_client,
+        "generate_with_budget",
+        lambda **kwargs: fake_client.models.generate_content(**kwargs),
     )
     monkeypatch.setattr(
         agent_service,

@@ -9,7 +9,7 @@ def test_unrelated_request_is_refused_without_running_tools(monkeypatch):
 
     monkeypatch.setattr(
         agent_service,
-        "get_gemini_client",
+        "generate_with_budget",
         unexpected_call,
     )
     monkeypatch.setattr(

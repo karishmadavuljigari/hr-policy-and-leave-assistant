@@ -24,9 +24,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate temporary CI test secret
+      - name: Configure CI test environment
         run: |
-          python -c "import secrets, os; open(os.environ['GITHUB_ENV'], 'a').write('SESSION_SECRET=' + secrets.token_urlsafe(48) + '\n')"
+          python -c "import secrets, os; f=open(os.environ['GITHUB_ENV'], 'a'); f.write('SESSION_SECRET=' + secrets.token_urlsafe(48) + '\n'); f.write('GEMINI_GENERATION_MODEL=gemini-3.5-flash-lite\n'); f.write('GEMINI_SIMPLE_MODEL=gemini-3.1-flash-lite\n'); f.close()"
 
       - name: Run full test suite
         run: python -m pytest -q
