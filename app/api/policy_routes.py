@@ -1,3 +1,4 @@
+﻿import logging
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
@@ -6,6 +7,13 @@ from app.api.schemas import AskRequest, AskResponse, CitationResponse
 from app.rag.retrieval_service import search_policy_chunks
 from app.services.llm_service import answer_policy_question
 from app.services.policy_topic_service import find_restricted_topic
+from app.staff_access.message_screening import validate_chat_message
+from app.staff_access.service import (
+    StaffAccessDeniedError,
+    validate_staff_eligibility,
+)
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/policies", tags=["HR Policies"])
 
@@ -18,13 +26,18 @@ def ask_policy_question(
     """Answer an HR policy question using role-authorised policy sources."""
 
     try:
+        # Verify staff eligibility before processing the question.
+        validate_staff_eligibility(None)
+
+        # Block detectable customer-sensitive information.
+        validate_chat_message(request.question)
+
         # Identify known restricted topics before retrieving policy content.
         restricted_topic = find_restricted_topic(
             question=request.question,
             user_role=current_user["role"],
         )
 
-        # Refuse access when an employee asks about a manager-only topic.
         if restricted_topic is not None:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
@@ -41,9 +54,9 @@ def ask_policy_question(
         answer = answer_policy_question(
             question=request.question,
             policy_chunks=policy_chunks,
+            employee_id=current_user["employee_id"],
         )
 
-        # Return the answer and its verified citations.
         return AskResponse(
             answer=answer.answer,
             found=answer.found,
@@ -56,8 +69,13 @@ def ask_policy_question(
             ],
         )
 
+    except StaffAccessDeniedError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=str(exc),
+        ) from exc
+
     except HTTPException:
-        # Preserve intentional HTTP errors, including permission refusals.
         raise
 
     except ValueError as exc:
@@ -66,9 +84,11 @@ def ask_policy_question(
             detail="The policy question could not be processed.",
         ) from exc
 
-    except Exception as exc:
-        # Keep internal database and provider errors out of API responses.
+    except Exception:  # noqa: BLE001 — sanitize unexpected API errors
+        logger.error(
+            "Unexpected error while processing HR policy question."
+        )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="The HR policy service is temporarily unavailable.",
-        ) from exc
+        ) from None

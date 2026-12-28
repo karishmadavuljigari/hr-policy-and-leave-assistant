@@ -9,6 +9,11 @@ from app.agent.agent_service import (
     execute_agent,
 )
 from app.api.dependencies import get_current_user
+from app.staff_access.message_screening import validate_chat_message
+from app.staff_access.service import (
+    StaffAccessDeniedError,
+    validate_staff_eligibility,
+)
 
 router = APIRouter(prefix="/agent", tags=["HR Assistant Agent"])
 
@@ -34,6 +39,8 @@ def chat_with_agent(
     current_user: dict = Depends(get_current_user),
 ):
     try:
+        validate_staff_eligibility(None)
+        validate_chat_message(request.message)
         response = execute_agent(
             message=request.message,
             current_user=current_user,
@@ -44,15 +51,16 @@ def chat_with_agent(
             citations=response["citations"],
             found=response["found"],
         )
-
+    except StaffAccessDeniedError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     except AgentAccessDeniedError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
 
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    except Exception as exc:
+    except Exception:  # noqa: BLE001 — sanitize unexpected API errors
         raise HTTPException(
             status_code=503,
             detail="The assistant is temporarily unavailable.",
-        ) from exc
+        ) from None
