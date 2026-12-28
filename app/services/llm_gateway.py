@@ -1,5 +1,8 @@
+import logging
 import os
 from decimal import Decimal
+
+logger = logging.getLogger(__name__)
 
 from google.genai import types
 
@@ -237,6 +240,7 @@ def generate_with_budget(
     )
 
     if reservation_id is None:
+        logger.warning("Primary LLM request blocked: daily budget exhausted.")
         raise LLMBudgetExceededError(
             "Your daily LLM budget has been exhausted."
         )
@@ -276,6 +280,7 @@ def generate_with_budget(
         )
 
         if reservation_id is None:
+            logger.warning("Fallback LLM request blocked: daily budget exhausted.")
             raise LLMBudgetExceededError(
                 "Daily budget exhausted; fallback was not attempted."
             ) from primary_error
