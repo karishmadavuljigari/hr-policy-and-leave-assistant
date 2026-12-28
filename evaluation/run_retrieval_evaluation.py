@@ -4,7 +4,6 @@ from pathlib import Path
 
 from app.rag.retrieval_service import search_policy_chunks
 
-
 BASE_DIR = Path(__file__).resolve().parent
 GOLDEN_SET = BASE_DIR / "retrieval_golden_set.json"
 RESULTS_DIR = BASE_DIR / "results"

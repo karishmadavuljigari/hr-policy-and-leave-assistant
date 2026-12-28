@@ -4,7 +4,6 @@ from pathlib import Path
 
 from app.rag.retrieval_service import search_policy_chunks
 
-
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_FILE = BASE_DIR / "retrieval_diagnostics.json"
 RESULTS_DIR = BASE_DIR / "results"
