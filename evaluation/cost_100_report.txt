@@ -1,0 +1,17 @@
+DAY 34 - 100 QUESTION COST ESTIMATE
+===================================
+Unique questions: 100
+Expected answers: 96
+Expected access denials: 1
+Expected not-found responses: 3
+
+Assumed usage per model call: 1,000 input + 200 output tokens
+Primary model (gemini-3.5-flash-lite): $0.0008
+Simple model (gemini-3.1-flash-lite): $0.00055
+
+100 calls on primary model: $0.0800
+Illustrative 60 simple / 40 primary calls: $0.06500
+
+These are paid-equivalent estimates, not actual Free Tier charges.
+The 60/40 mix is an assumption, not measured routing behavior.
+No Gemini API requests were made by this script.

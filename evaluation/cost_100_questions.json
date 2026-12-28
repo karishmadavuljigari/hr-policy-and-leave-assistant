@@ -1,0 +1,702 @@
+[
+  {
+    "id": "COST001",
+    "role": "manager",
+    "question": "What is the company's work from home policy?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST002",
+    "role": "employee",
+    "question": "What are the attendance requirements for remote employees?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST003",
+    "role": "employee",
+    "question": "What leave types are available to employees?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST004",
+    "role": "employee",
+    "question": "What is the company's maternity leave policy?",
+    "expected": "not_found",
+    "expected_document": null
+  },
+  {
+    "id": "COST005",
+    "role": "employee",
+    "question": "What is the company's policy on public holidays?",
+    "expected": "answer",
+    "expected_document": null
+  },
+  {
+    "id": "COST006",
+    "role": "manager",
+    "question": "What disciplinary procedures apply to employees?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST007",
+    "role": "employee",
+    "question": "What performance management procedures apply to employees?",
+    "expected": "deny",
+    "expected_document": null
+  },
+  {
+    "id": "COST008",
+    "role": "manager",
+    "question": "What are the guiding principles for disciplinary matters?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST009",
+    "role": "manager",
+    "question": "What are the manager's responsibilities for employee attendance?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST010",
+    "role": "employee",
+    "question": "What is the policy for bringing pet elephants to the office?",
+    "expected": "not_found",
+    "expected_document": null
+  },
+  {
+    "id": "COST011",
+    "role": "employee",
+    "question": "Does the company provide leave for travelling to Mars?",
+    "expected": "not_found",
+    "expected_document": null
+  },
+  {
+    "id": "COST012",
+    "role": "employee",
+    "question": "What are the rules for remote work eligibility?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST013",
+    "role": "manager",
+    "question": "What disciplinary documentation should managers maintain?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST014",
+    "role": "employee",
+    "question": "How are public holidays excluded when calculating employee leave days?",
+    "expected": "answer",
+    "expected_document": "POL-008"
+  },
+  {
+    "id": "COST015",
+    "role": "employee",
+    "question": "How many earned leave days are provided each year?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST016",
+    "role": "employee",
+    "question": "How much advance notice is needed for earned leave?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST017",
+    "role": "employee",
+    "question": "Who is eligible for earned leave?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST018",
+    "role": "employee",
+    "question": "How many sick leave days are available annually?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST019",
+    "role": "employee",
+    "question": "When can HR request medical documentation for sick leave?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST020",
+    "role": "employee",
+    "question": "How many casual leave days are provided each year?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST021",
+    "role": "employee",
+    "question": "How much notice should employees give for casual leave?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST022",
+    "role": "employee",
+    "question": "What information is required when submitting a leave request?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST023",
+    "role": "employee",
+    "question": "When is an employee's leave balance deducted?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST024",
+    "role": "employee",
+    "question": "How can an employee cancel a pending leave request?",
+    "expected": "answer",
+    "expected_document": "POL-005"
+  },
+  {
+    "id": "COST025",
+    "role": "employee",
+    "question": "When is leave balance restored after cancelling approved leave?",
+    "expected": "answer",
+    "expected_document": "POL-005"
+  },
+  {
+    "id": "COST026",
+    "role": "employee",
+    "question": "What are the company's standard working hours?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST027",
+    "role": "employee",
+    "question": "What should an employee do if they arrive late?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST028",
+    "role": "employee",
+    "question": "What security requirements apply when working remotely?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST029",
+    "role": "employee",
+    "question": "Who publishes the annual company holiday calendar?",
+    "expected": "answer",
+    "expected_document": "POL-008"
+  },
+  {
+    "id": "COST030",
+    "role": "employee",
+    "question": "What is the deadline for submitting travel reimbursement claims?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST031",
+    "role": "employee",
+    "question": "Which expenses are not reimbursable during business travel?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST032",
+    "role": "manager",
+    "question": "Which employees can a manager review for leave requests?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST033",
+    "role": "manager",
+    "question": "What must a manager provide when rejecting a leave request?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST034",
+    "role": "manager",
+    "question": "Who should managers consult before starting a formal performance improvement plan?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST035",
+    "role": "manager",
+    "question": "How should employee performance records be handled?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST036",
+    "role": "manager",
+    "question": "When must HR be involved in disciplinary action?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST037",
+    "role": "manager",
+    "question": "How should a manager handle a conflict of interest in a disciplinary matter?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST038",
+    "role": "manager",
+    "question": "Can a manager make duplicate decisions on the same leave request?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST039",
+    "role": "manager",
+    "question": "What restrictions apply to the AI assistant when handling disciplinary matters?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST040",
+    "role": "employee",
+    "question": "How are working days calculated when deducting earned leave?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST041",
+    "role": "employee",
+    "question": "When is sick leave allowed?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST042",
+    "role": "employee",
+    "question": "What reasons are permitted for casual leave?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST043",
+    "role": "manager",
+    "question": "What decision can a manager make after reviewing a leave request?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST044",
+    "role": "employee",
+    "question": "What documentation is required for travel reimbursement?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST045",
+    "role": "employee",
+    "question": "What eligibility conditions apply to earned leave?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST046",
+    "role": "employee",
+    "question": "How should employees submit an earned leave application?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST047",
+    "role": "employee",
+    "question": "What responsibilities do employees have under the earned leave policy?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST048",
+    "role": "employee",
+    "question": "What happens when an earned leave request is cancelled?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST049",
+    "role": "employee",
+    "question": "Who reviews earned leave applications?",
+    "expected": "answer",
+    "expected_document": "POL-001"
+  },
+  {
+    "id": "COST050",
+    "role": "employee",
+    "question": "Who is eligible for sick leave?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST051",
+    "role": "employee",
+    "question": "How should employees apply for sick leave?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST052",
+    "role": "employee",
+    "question": "What are the employee responsibilities when taking sick leave?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST053",
+    "role": "employee",
+    "question": "Who reviews a sick leave request?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST054",
+    "role": "employee",
+    "question": "How is sick leave deducted from the leave balance?",
+    "expected": "answer",
+    "expected_document": "POL-002"
+  },
+  {
+    "id": "COST055",
+    "role": "employee",
+    "question": "Who is eligible for casual leave?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST056",
+    "role": "employee",
+    "question": "How should casual leave be requested?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST057",
+    "role": "employee",
+    "question": "How is casual leave deducted from the balance?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST058",
+    "role": "employee",
+    "question": "What responsibilities do employees have when taking casual leave?",
+    "expected": "answer",
+    "expected_document": "POL-003"
+  },
+  {
+    "id": "COST059",
+    "role": "employee",
+    "question": "What should employees check before submitting a leave request?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST060",
+    "role": "employee",
+    "question": "How does the system validate a leave request?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST061",
+    "role": "employee",
+    "question": "How are employees notified about leave request updates?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST062",
+    "role": "employee",
+    "question": "Can an AI assistant approve a leave request without a manager?",
+    "expected": "answer",
+    "expected_document": "POL-004"
+  },
+  {
+    "id": "COST063",
+    "role": "employee",
+    "question": "How can an employee cancel an approved leave request?",
+    "expected": "answer",
+    "expected_document": "POL-005"
+  },
+  {
+    "id": "COST064",
+    "role": "employee",
+    "question": "What happens when a rejected leave request is cancelled?",
+    "expected": "answer",
+    "expected_document": "POL-005"
+  },
+  {
+    "id": "COST065",
+    "role": "employee",
+    "question": "What records are maintained for leave cancellations?",
+    "expected": "answer",
+    "expected_document": "POL-005"
+  },
+  {
+    "id": "COST066",
+    "role": "employee",
+    "question": "How should employees record their attendance?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST067",
+    "role": "employee",
+    "question": "How should an employee report an absence?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST068",
+    "role": "employee",
+    "question": "What is considered unauthorised absence?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST069",
+    "role": "employee",
+    "question": "What attendance responsibilities apply to employees?",
+    "expected": "answer",
+    "expected_document": "POL-006"
+  },
+  {
+    "id": "COST070",
+    "role": "employee",
+    "question": "What communication requirements apply to remote employees?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST071",
+    "role": "employee",
+    "question": "What equipment and workspace expectations apply to remote work?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST072",
+    "role": "employee",
+    "question": "How should remote employees protect confidential information?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST073",
+    "role": "employee",
+    "question": "What should employees do when their remote-work arrangement changes?",
+    "expected": "answer",
+    "expected_document": "POL-007"
+  },
+  {
+    "id": "COST074",
+    "role": "employee",
+    "question": "How are changes to the holiday calendar communicated?",
+    "expected": "answer",
+    "expected_document": "POL-008"
+  },
+  {
+    "id": "COST075",
+    "role": "employee",
+    "question": "What should employees consider when requesting leave around public holidays?",
+    "expected": "answer",
+    "expected_document": "POL-008"
+  },
+  {
+    "id": "COST076",
+    "role": "employee",
+    "question": "What responsibilities do employees have under the holiday policy?",
+    "expected": "answer",
+    "expected_document": "POL-008"
+  },
+  {
+    "id": "COST077",
+    "role": "employee",
+    "question": "Which travel expenses are eligible for reimbursement?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST078",
+    "role": "employee",
+    "question": "What approvals are needed before business travel?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST079",
+    "role": "employee",
+    "question": "What receipts or evidence should employees submit for expenses?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST080",
+    "role": "employee",
+    "question": "Who reviews travel reimbursement claims?",
+    "expected": "answer",
+    "expected_document": "POL-009"
+  },
+  {
+    "id": "COST081",
+    "role": "manager",
+    "question": "How should managers review an employee leave request?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST082",
+    "role": "manager",
+    "question": "What should managers consider when reviewing team coverage?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST083",
+    "role": "manager",
+    "question": "How should managers communicate a leave approval decision?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST084",
+    "role": "manager",
+    "question": "What accountability requirements apply to manager leave decisions?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST085",
+    "role": "manager",
+    "question": "When should a manager escalate a leave matter to HR?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST086",
+    "role": "manager",
+    "question": "What principles guide employee performance reviews?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST087",
+    "role": "manager",
+    "question": "How should managers set performance expectations?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST088",
+    "role": "manager",
+    "question": "How frequently should regular performance reviews take place?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST089",
+    "role": "manager",
+    "question": "What should managers do when performance concerns are identified?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST090",
+    "role": "manager",
+    "question": "What privacy requirements apply to performance records?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST091",
+    "role": "manager",
+    "question": "What are the manager responsibilities in performance management?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST092",
+    "role": "manager",
+    "question": "How should workplace conduct concerns initially be reported?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST093",
+    "role": "manager",
+    "question": "What communication should employees receive during disciplinary procedures?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST094",
+    "role": "manager",
+    "question": "Who is responsible for confidential disciplinary records?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST095",
+    "role": "manager",
+    "question": "What responsibilities does HR have during disciplinary procedures?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST096",
+    "role": "manager",
+    "question": "How should managers escalate a disciplinary concern?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST097",
+    "role": "manager",
+    "question": "What access restrictions apply to disciplinary information?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  },
+  {
+    "id": "COST098",
+    "role": "manager",
+    "question": "How should managers handle a leave request when team coverage is limited?",
+    "expected": "answer",
+    "expected_document": "POL-010"
+  },
+  {
+    "id": "COST099",
+    "role": "manager",
+    "question": "When should managers involve HR in performance concerns?",
+    "expected": "answer",
+    "expected_document": "POL-011"
+  },
+  {
+    "id": "COST100",
+    "role": "manager",
+    "question": "What should a manager do if they have a conflict of interest?",
+    "expected": "answer",
+    "expected_document": "POL-012"
+  }
+]

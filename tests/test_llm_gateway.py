@@ -274,3 +274,25 @@ def test_cached_tokens_cannot_exceed_input_tokens():
             usage=usage,
             model_name="gemini-3.5-flash-lite",
         )
+
+def test_kill_switch_blocks_generation(mock_gateway):
+    """Do not reserve budget or call Gemini when kill switch is enabled."""
+
+    mock_gateway.setattr(
+        gateway,
+        "is_llm_kill_switch_enabled",
+        lambda: True,
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="disabled by the kill switch",
+    ):
+        gateway.generate_with_budget(
+            employee_id="EMP001",
+            model_name="gemini-3.5-flash-lite",
+            prompt="Test prompt",
+            config=SimpleNamespace(max_output_tokens=100),
+        )
+
+    gateway.reserve_llm_budget.assert_not_called()

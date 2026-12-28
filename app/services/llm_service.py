@@ -33,6 +33,47 @@ def get_generation_model() -> str:
 
     return model
 
+def get_simple_generation_model() -> str:
+    """Return the cheaper model for straightforward policy lookups."""
+
+    model = os.getenv(
+        "GEMINI_SIMPLE_MODEL",
+        get_generation_model(),
+    ).strip()
+
+    if not model:
+        raise RuntimeError("GEMINI_SIMPLE_MODEL is missing.")
+
+    return model
+
+
+def should_use_simple_model(
+    question: str,
+    policy_chunks: list[dict],
+) -> bool:
+    """Identify safe, straightforward single-policy lookups."""
+
+    restricted_documents = {"POL-010", "POL-011", "POL-012"}
+
+    complex_terms = {
+        "compare", "explain", "process", "exception",
+        "exceptions", "all", "why",
+        "difference", "differences", "steps",
+    }
+
+    words = question.lower().split()
+    document_ids = {
+        chunk.get("document_id") for chunk in policy_chunks
+    }
+
+    return (
+        len(policy_chunks) == 1
+        and len(document_ids) == 1
+        and not document_ids.intersection(restricted_documents)
+        and len(words) <= 15
+        and not any(term in words for term in complex_terms)
+    )
+
 
 def build_generation_prompt(
     question: str,
@@ -105,6 +146,7 @@ EMPLOYEE QUESTION:
 def generate_structured_response(
     prompt: str,
     employee_id: str,
+    model_name: str | None = None,
 ) -> PolicyAnswer:
     """Ask Gemini for a structured answer, with one repair attempt."""
 
@@ -112,7 +154,7 @@ def generate_structured_response(
         raise ValueError("Prompt cannot be empty.")
 
     current_prompt = prompt
-    model = get_generation_model()
+    model = model_name or get_generation_model()
 
     for attempt in range(MAX_REPAIR_ATTEMPTS + 1):
 
@@ -222,9 +264,16 @@ def answer_policy_question(
     prompt = build_generation_prompt(question, policy_chunks)
 
     # Ask Gemini to generate a structured answer.
+    model = (
+        get_simple_generation_model()
+        if should_use_simple_model(question, policy_chunks)
+        else get_generation_model()
+    )
+
     answer = generate_structured_response(
         prompt=prompt,
         employee_id=employee_id,
+        model_name=model,
     )
 
     # Verify that every citation belongs to a retrieved source.
