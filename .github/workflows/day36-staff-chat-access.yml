@@ -24,6 +24,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Generate temporary CI test secret
+        run: |
+          python -c "import secrets, os; open(os.environ['GITHUB_ENV'], 'a').write('SESSION_SECRET=' + secrets.token_urlsafe(48) + '\n')"
+
       - name: Run full test suite
         run: python -m pytest -q
 
