@@ -57,6 +57,7 @@ services:
       N8N_WEBHOOK_URL: http://n8n:5678/webhook/hr-leave-request
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
       STAFF_DIRECTORY_ENABLED: "false"
+      STAFF_DIRECTORY_DEMO_MODE: "false"
 
     ports:
       - "127.0.0.1:8001:8000"

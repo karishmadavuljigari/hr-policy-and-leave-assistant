@@ -12,6 +12,7 @@ from app.api.dependencies import get_current_user
 from app.staff_access.message_screening import validate_chat_message
 from app.staff_access.service import (
     StaffAccessDeniedError,
+    get_staff_eligibility,
     validate_staff_eligibility,
 )
 
@@ -39,7 +40,8 @@ def chat_with_agent(
     current_user: dict = Depends(get_current_user),
 ):
     try:
-        validate_staff_eligibility(None)
+        staff = get_staff_eligibility(current_user["employee_id"])
+        validate_staff_eligibility(staff)
         validate_chat_message(request.message)
         response = execute_agent(
             message=request.message,

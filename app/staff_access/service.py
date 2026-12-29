@@ -1,20 +1,38 @@
 from datetime import date
 
-from app.staff_access.config import STAFF_DIRECTORY_ENABLED
+from app.staff_access.config import (
+    STAFF_DIRECTORY_DEMO_MODE,
+    STAFF_DIRECTORY_ENABLED,
+)
 from app.staff_access.models import StaffEligibility
 
 
 class StaffAccessDeniedError(Exception):
     """Raised when staff eligibility cannot be confirmed."""
 
+DEMO_STAFF_DIRECTORY = {
+    "EMP001": StaffEligibility(
+        staff_id="EMP001",
+        category="employee",
+        eligible=True,
+    ),
+}
 
+
+def get_staff_eligibility(staff_id: str) -> StaffEligibility | None:
+    """Look up synthetic staff records in demo mode only."""
+
+    if not STAFF_DIRECTORY_DEMO_MODE:
+        return None
+
+    return DEMO_STAFF_DIRECTORY.get(staff_id)
 
 def validate_staff_eligibility(
     staff: StaffEligibility | None,
 ) -> StaffEligibility:
     """Apply the pilot's staff eligibility rules."""
 
-    if not STAFF_DIRECTORY_ENABLED:
+    if not STAFF_DIRECTORY_ENABLED and not STAFF_DIRECTORY_DEMO_MODE:
         raise StaffAccessDeniedError(
             "Staff eligibility cannot currently be verified."
         )

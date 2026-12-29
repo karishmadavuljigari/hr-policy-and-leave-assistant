@@ -1,6 +1,9 @@
 
 import os
 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def _get_timeout() -> float:
     """Read and validate the staff-directory timeout."""
@@ -19,6 +22,11 @@ def _get_timeout() -> float:
 
 STAFF_DIRECTORY_ENABLED = (
     os.getenv("STAFF_DIRECTORY_ENABLED", "false").lower() == "true"
+)
+
+STAFF_DIRECTORY_DEMO_MODE = (
+    os.getenv("STAFF_DIRECTORY_DEMO_MODE", "false").lower()
+    == "true"
 )
 
 STAFF_DIRECTORY_URL = os.getenv(

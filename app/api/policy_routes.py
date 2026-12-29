@@ -10,6 +10,7 @@ from app.services.policy_topic_service import find_restricted_topic
 from app.staff_access.message_screening import validate_chat_message
 from app.staff_access.service import (
     StaffAccessDeniedError,
+    get_staff_eligibility,
     validate_staff_eligibility,
 )
 
@@ -27,7 +28,8 @@ def ask_policy_question(
 
     try:
         # Verify staff eligibility before processing the question.
-        validate_staff_eligibility(None)
+        staff = get_staff_eligibility(current_user["employee_id"])
+        validate_staff_eligibility(staff)
 
         # Block detectable customer-sensitive information.
         validate_chat_message(request.question)

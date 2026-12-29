@@ -12,6 +12,7 @@ from app.staff_access.service import (
 
 def test_directory_disabled_denies_access(monkeypatch):
     monkeypatch.setattr(service, "STAFF_DIRECTORY_ENABLED", False)
+    monkeypatch.setattr(service, "STAFF_DIRECTORY_DEMO_MODE", False)
 
     staff = StaffEligibility(
         staff_id="EMP001",
