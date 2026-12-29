@@ -43,9 +43,42 @@ services:
     volumes:
       - hr_assistant_n8n_data:/home/node/.n8n
 
+  api:
+    build: .
+    container_name: hr_policy_assistant_api
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/hr-leave-request
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      STAFF_DIRECTORY_ENABLED: "false"
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+      n8n:
+        condition: service_started
+
+    networks:
+      - default
+      - jaeger
+
 volumes:
   hr_assistant_pgdata:
     name: hr_policy_assistant_data_v1
 
   hr_assistant_n8n_data:
     name: hr_policy_assistant_n8n_data_v1
+
+networks:
+  jaeger:
+    external: true
+    name: jaeger_default

@@ -157,3 +157,18 @@ Local Day 36 skeleton implemented, tested and committed.
 
 
 Client directory integration, formal pilot sign-off and sandbox deployment remain pending.
+
+### Docker sandbox deployment evidence
+
+- Built the FastAPI Docker image successfully using Python 3.12.
+- Started the API container using Docker Compose.
+- API health check passed at `http://127.0.0.1:8001/health`.
+- PostgreSQL connection from the API container verified successfully.
+- n8n container confirmed running.
+- Jaeger connectivity verified successfully.
+- Jaeger UI displays the `hr-policy-assistant` service.
+- Final container status: API running, PostgreSQL healthy, n8n running.
+
+**Deployment scope:** Local Docker sandbox. This is not a client production deployment.
+
+**Remaining limitations:** Client staff directory integration, expanded sensitive-data detection, client approval and formal sign-off remain pending.

@@ -1,4 +1,6 @@
 
+import os
+
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
@@ -19,7 +21,10 @@ def configure_tracing(app):
     provider = TracerProvider(resource=resource)
 
     exporter = OTLPSpanExporter(
-        endpoint="http://127.0.0.1:4318/v1/traces"
+        endpoint=os.getenv(
+            "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+            "http://127.0.0.1:4318/v1/traces",
+        )
     )
 
     provider.add_span_processor(
