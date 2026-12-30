@@ -1,30 +1,30 @@
-\# Day 38 — Operations Runbook
+# Day 38 — Operations Runbook
 
 
 
-\*\*Project:\*\* HR Policy and Leave Assistant  
+**Project:** HR Policy and Leave Assistant
 
-\*\*Date:\*\* 30 December 2026  
+**Date:** 30 December 2026
 
-\*\*Branch:\*\* day38-handover
-
-
-
-\## 1. Prerequisites
+**Branch:** day38-handover
 
 
 
-\- Windows with Docker Desktop.
+## 1. Prerequisites
 
-\- Git.
 
-\- Python 3.12.
 
-\- Access to the project repository.
+- Windows with Docker Desktop.
 
-\- Valid environment configuration and API credentials.
+- Git.
 
-\- Docker Compose available through Docker Desktop.
+- Python 3.12.
+
+- Access to the project repository.
+
+- Valid environment configuration and API credentials.
+
+- Docker Compose available through Docker Desktop.
 
 
 
@@ -32,7 +32,7 @@ Never commit `.env` files, API keys, database passwords or other secrets.
 
 
 
-\## 2. Start the application
+## 2. Start the application
 
 
 
@@ -80,11 +80,11 @@ docker compose ps
 
 Expected Docker Compose services:
 
-\- db
+- db
 
-\- api
+- api
 
-\- n8n
+- n8n
 
 
 
@@ -92,7 +92,7 @@ Streamlit is not listed as a Docker Compose service in the current configuration
 
 
 
-\## 3. Verify application health
+## 3. Verify application health
 
 
 
@@ -148,7 +148,7 @@ curl -I http://localhost:5679
 
 
 
-\## 4. Run automated tests
+## 4. Run automated tests
 
 
 
@@ -192,7 +192,7 @@ Record the actual output and date in the handover evidence. Do not copy historic
 
 
 
-\## 5. Security scan commands
+## 5. Security scan commands
 
 
 
@@ -228,7 +228,7 @@ The course `/app-scan` must be completed separately when available. Local scanne
 
 
 
-\## 6. Stop the application
+## 6. Stop the application
 
 
 
@@ -248,11 +248,11 @@ Do not use `docker compose down -v` unless database-volume deletion is explicitl
 
 
 
-\## 7. Troubleshooting
+## 7. Troubleshooting
 
 
 
-\### API is unavailable
+### API is unavailable
 
 
 
@@ -270,7 +270,7 @@ Check whether the API container is running and inspect its recent logs.
 
 
 
-\### Database is unavailable
+### Database is unavailable
 
 
 
@@ -286,7 +286,7 @@ Check the PostgreSQL logs for connection or startup errors.
 
 
 
-\### Streamlit is unavailable
+### Streamlit is unavailable
 
 
 
@@ -306,7 +306,7 @@ Check whether the Streamlit process is running separately. Streamlit is not a Do
 
 
 
-\### n8n notification issue
+### n8n notification issue
 
 
 
@@ -322,25 +322,25 @@ Verify the webhook URL and shared-secret configuration without printing or shari
 
 
 
-\## 8. Rollback procedure
+## 8. Rollback procedure
 
 
 
-1\. Stop deployment changes.
+1. Stop deployment changes.
 
-2\. Identify the last approved release tag or commit.
+2. Identify the last approved release tag or commit.
 
-3\. Confirm the target version with the project owner.
+3. Confirm the target version with the project owner.
 
-4\. Restore the approved version using the team's release procedure.
+4. Restore the approved version using the team's release procedure.
 
-5\. Restart services using the approved deployment configuration.
+5. Restart services using the approved deployment configuration.
 
-6\. Check API, UI and database health.
+6. Check API, UI and database health.
 
-7\. Run critical authentication, policy and leave workflow tests.
+7. Run critical authentication, policy and leave workflow tests.
 
-8\. Record the rollback reason, version and verification results.
+8. Record the rollback reason, version and verification results.
 
 
 
@@ -352,39 +352,39 @@ For the C2 staff-access pilot, keep access denied whenever eligibility cannot be
 
 
 
-\## 9. Operational limitations
+## 9. Operational limitations
 
 
 
-\- Live client staff-directory integration is pending.
+- Live client staff-directory integration is pending.
 
-\- Client approval of the C2 pilot is pending.
+- Client approval of the C2 pilot is pending.
 
-\- Additional sensitive-data detection categories are pending.
+- Additional sensitive-data detection categories are pending.
 
-\- n8n currently structures notification data but does not send external email or push notifications.
+- n8n currently structures notification data but does not send external email or push notifications.
 
-\- Local test and scan results do not establish production readiness.
-
-
-
-\## 10. Evidence to retain
+- Local test and scan results do not establish production readiness.
 
 
 
-\- Docker service status.
+## 10. Evidence to retain
 
-\- API and UI health-check output.
 
-\- Full pytest output.
 
-\- Ruff output.
+- Docker service status.
 
-\- Bandit output.
+- API and UI health-check output.
 
-\- pip-audit output.
+- Full pytest output.
 
-\- Rollback verification evidence.
+- Ruff output.
 
-\- Outstanding risks and client dependencies.
+- Bandit output.
+
+- pip-audit output.
+
+- Rollback verification evidence.
+
+- Outstanding risks and client dependencies.
 
